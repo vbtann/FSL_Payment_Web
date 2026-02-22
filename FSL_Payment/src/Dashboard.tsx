@@ -251,7 +251,7 @@ const Dashboard = () => {
 				<div className='absolute -bottom-8 left-20 w-72 h-72 bg-accent/30 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000'></div>
 			</div>
 
-			<div className='relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-10 animate-fadeIn my-auto'>
+			<div className='relative w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 sm:p-10 animate-fadeIn my-auto'>
 				{/* Header */}
 				<div className='text-center mb-8'>
 					<h1 className='text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2'>
@@ -413,18 +413,9 @@ const Dashboard = () => {
 
 				{/* Footer */}
 				<footer className='mt-6 pt-6 border-t border-border text-center text-sm text-muted-foreground'>
-					<p className='text-slate-500'>
-						Mọi thắc mắc xin vui lòng liên hệ qua fanpage{" "}
-						<a
-							href='https://www.facebook.com/sab.ctda/'
-							className='text-primary font-bold hover:underline'
-						>
-							SAB in HCMUS
-						</a>{" "}
-						hoặc email{" "}
-						<span className='text-primary font-bold'>
-							sab@fit.hcmus.edu.vn
-						</span>
+					<p className='text-slate-500 text-sm'>
+						Mọi thắc mắc vui lòng liên hệ qua email
+						sab@fit.hcmus.edu.vn
 					</p>
 				</footer>
 			</div>
