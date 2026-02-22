@@ -242,6 +242,11 @@ const Dashboard = () => {
 		setError("");
 	};
 
+	const handleSubmit = (e: React.FormEvent) => {
+		e.preventDefault();
+		generateQR();
+	};
+
 	return (
 		<div className='relative w-full min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 gradient-aurora overflow-hidden'>
 			{/* Animated background blobs */}
@@ -271,7 +276,7 @@ const Dashboard = () => {
 				</div>
 
 				{/* Form */}
-				<div className='space-y-5'>
+				<form onSubmit={handleSubmit} className='space-y-5'>
 					{/* Full Name Input */}
 					<div className='space-y-2'>
 						<label
@@ -339,12 +344,12 @@ const Dashboard = () => {
 
 					{/* Submit Button */}
 					<button
-						onClick={generateQR}
+						type='submit'
 						className='w-full py-3 px-6 gradient-aurora text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 mt-6'
 					>
 						Tạo Mã QR
 					</button>
-				</div>
+				</form>
 
 				{/* QR Code Display */}
 				{qrData && (
