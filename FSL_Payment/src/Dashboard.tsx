@@ -219,6 +219,10 @@ const Dashboard = () => {
 			setError("Vui lòng nhập mã số sinh viên");
 			return;
 		}
+		if (formData.studentId.trim().length !== 8) {
+			setError("Vui lòng nhập mã số sinh viên hợp lệ (8 ký tự)");
+			return;
+		}
 		if (formData.clubName.length !== 3) {
 			setError("Tên đội bóng phải có đúng 3 ký tự in hoa");
 			return;
@@ -239,7 +243,7 @@ const Dashboard = () => {
 	};
 
 	return (
-		<div className='relative min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 gradient-aurora overflow-hidden'>
+		<div className='relative w-full min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 gradient-aurora overflow-hidden'>
 			{/* Animated background blobs */}
 			<div className='absolute inset-0 overflow-hidden pointer-events-none'>
 				<div className='absolute top-0 -left-4 w-72 h-72 bg-primary/30 rounded-full mix-blend-multiply filter blur-xl animate-blob'></div>
@@ -250,11 +254,19 @@ const Dashboard = () => {
 			<div className='relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-10 animate-fadeIn my-auto'>
 				{/* Header */}
 				<div className='text-center mb-8'>
-					<h1 className='text-3xl sm:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2'>
-						Hệ Thống Thanh Toán FSL
+					<h1 className='text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2'>
+						FIT SUPER LEAGUE 2026
 					</h1>
-					<p className='text-sm text-muted-foreground'>
-						Tạo mã QR để chuyển khoản
+					<p className='text-md text-slate-500 text-muted-foreground'>
+						Phí tham gia:{" "}
+						<span className='font-semibold text-primary'>
+							400.000 VND
+						</span>
+						<br></br>
+						Phí thế chân thẻ phạt:{" "}
+						<span className='font-semibold text-destructive'>
+							100.000 VND
+						</span>
 					</p>
 				</div>
 
@@ -266,7 +278,7 @@ const Dashboard = () => {
 							htmlFor='fullName'
 							className='block text-sm font-semibold text-foreground'
 						>
-							Họ và Tên (In hoa, không dấu)
+							HỌ VÀ TÊN (In hoa, không dấu)
 						</label>
 						<input
 							type='text'
@@ -285,7 +297,7 @@ const Dashboard = () => {
 							htmlFor='studentId'
 							className='block text-sm font-semibold text-foreground'
 						>
-							Mã Số Sinh Viên
+							MÃ SỐ SINH VIÊN
 						</label>
 						<input
 							type='text'
@@ -304,7 +316,7 @@ const Dashboard = () => {
 							htmlFor='clubName'
 							className='block text-sm font-semibold text-foreground'
 						>
-							Tên Đội Bóng (3 ký tự)
+							TÊN ĐỘI BÓNG (3 ký tự)
 						</label>
 						<input
 							type='text'
@@ -354,28 +366,31 @@ const Dashboard = () => {
 
 						{/* Transaction Info */}
 						<div className='bg-muted rounded-lg p-4 space-y-2'>
-							<p className='text-sm font-semibold text-foreground'>
+							<p className='text-md font-semibold text-foreground'>
 								Nội dung chuyển khoản:
 							</p>
-							<p className='text-sm font-mono font-semibold text-primary break-all'>
+							<p className='text-xs font-medium text-slate-500'>
+								(VUI LÒNG KHÔNG ĐỔI NỘI DUNG CHUYỂN KHOẢN)
+							</p>
+							<p className='text-lg font-mono font-semibold text-primary break-all'>
 								SAB FSL26 {formData.clubName}{" "}
 								{formData.studentId}{" "}
 								{getShortenedName(formData.fullName)}
 							</p>
-							<div className='pt-2 mt-2 border-t border-border/50 space-y-1'>
-								<p className='text-xs text-muted-foreground'>
+							<div className='pt-2 mt-2 border-t border-border/50 space-y-1 text-md'>
+								<p className='text-muted-foreground'>
 									<span className='font-medium'>
 										Số tiền:
 									</span>{" "}
 									{Number(AMOUNT).toLocaleString("vi-VN")} VND
 								</p>
-								<p className='text-xs text-muted-foreground'>
+								<p className='text-muted-foreground'>
 									<span className='font-medium'>
 										Ngân hàng:
 									</span>{" "}
 									BIDV
 								</p>
-								<p className='text-xs text-muted-foreground'>
+								<p className='text-muted-foreground'>
 									<span className='font-medium'>
 										Tài khoản:
 									</span>{" "}
@@ -383,8 +398,35 @@ const Dashboard = () => {
 								</p>
 							</div>
 						</div>
+						{/* Note */}
+						<div className='mt-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-lg'>
+							<p className='text-left text-lg font-bold text-red-700'>
+								Lưu ý:
+							</p>
+							<p className='text-left text-md font-medium'>
+								Bạn nhớ hoàn tất điền form để được ghi nhận
+								thông tin nhé!
+							</p>
+						</div>
 					</div>
 				)}
+
+				{/* Footer */}
+				<footer className='mt-6 pt-6 border-t border-border text-center text-sm text-muted-foreground'>
+					<p className='text-slate-500'>
+						Mọi thắc mắc xin vui lòng liên hệ qua fanpage{" "}
+						<a
+							href='https://www.facebook.com/sab.ctda/'
+							className='text-primary font-bold hover:underline'
+						>
+							SAB in HCMUS
+						</a>{" "}
+						hoặc email{" "}
+						<span className='text-primary font-bold'>
+							sab@fit.hcmus.edu.vn
+						</span>
+					</p>
+				</footer>
 			</div>
 		</div>
 	);
