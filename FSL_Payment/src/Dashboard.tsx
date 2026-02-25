@@ -174,10 +174,10 @@ const Dashboard = () => {
 		setQrData("");
 
 		if (name === "clubName") {
-			// Only allow uppercase letters and max 3 characters
+			// Only allow uppercase letters, numbers, and max 3 characters
 			const upperValue = value
 				.toUpperCase()
-				.replace(/[^A-Z]/g, "")
+				.replace(/[^A-Z0-9]/g, "")
 				.slice(0, 3);
 			setFormData((prev) => ({ ...prev, [name]: upperValue }));
 		} else if (name === "fullName") {
